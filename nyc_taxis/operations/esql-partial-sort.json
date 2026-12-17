@@ -1,0 +1,35 @@
+    {
+      "name": "esql_sort_pushed_reference",
+      "operation-type": "esql",
+      "query": "FROM nyc_taxis | SORT pickup_datetime DESC | KEEP pickup_datetime, passenger_count, vendor_id, fare_amount, tip_amount | LIMIT 10"
+    },
+    {
+      "name": "esql_sort_not_pushed_reference",
+      "operation-type": "esql",
+      "query": "FROM nyc_taxis | EVAL total = fare_amount + tip_amount | SORT total DESC | KEEP pickup_datetime, passenger_count, vendor_id, total | LIMIT 10"
+    },
+    {
+      "name": "esql_partial_sort_few_ties",
+      "operation-type": "esql",
+      "query": "FROM nyc_taxis | EVAL total = fare_amount + tip_amount | SORT pickup_datetime DESC, total DESC | KEEP pickup_datetime, passenger_count, vendor_id, total | LIMIT 10"
+    },
+    {
+      "name": "esql_partial_sort_few_ties_filtered",
+      "operation-type": "esql",
+      "query": "FROM nyc_taxis | WHERE trip_distance > 10 | EVAL total = fare_amount + tip_amount | SORT pickup_datetime DESC, total DESC | KEEP pickup_datetime, passenger_count, vendor_id, total | LIMIT 10"
+    },
+    {
+      "name": "esql_partial_sort_low_cardinality_rare_ties",
+      "operation-type": "esql",
+      "query": "FROM nyc_taxis | EVAL total = fare_amount + tip_amount | SORT passenger_count DESC, total DESC | KEEP pickup_datetime, passenger_count, vendor_id, total | LIMIT 10"
+    },
+    {
+      "name": "esql_partial_sort_low_cardinality_many_ties",
+      "operation-type": "esql",
+      "query": "FROM nyc_taxis | WHERE passenger_count > 0 | EVAL total = fare_amount + tip_amount | SORT passenger_count ASC, total DESC | KEEP pickup_datetime, passenger_count, vendor_id, total | LIMIT 10"
+    },
+    {
+      "name": "esql_partial_sort_keyword_many_ties",
+      "operation-type": "esql",
+      "query": "FROM nyc_taxis | EVAL total = fare_amount + tip_amount | SORT vendor_id ASC, total DESC | KEEP pickup_datetime, passenger_count, vendor_id, total | LIMIT 10"
+    }
